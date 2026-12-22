@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eee9">
+<title>a little letter for you ♡</title>
+<style>
+  :root { --ink:#594a47; --rose:#b77d7b; --paper:#fffaf7; --blush:#f4e4df; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; padding:28px 16px;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at top, #fffaf7 0, #f7eae5 58%, #f0ded8 100%);
+    color:var(--ink); font-family:Georgia, 'Times New Roman', serif;
+  }
+  .shell { width:min(100%, 680px); text-align:center; }
+  .intro { font: italic 15px/1.7 Georgia,serif; letter-spacing:.04em; color:#987c76; margin-bottom:22px; }
+  .card {
+    background:rgba(255,250,247,.94); border:1px solid #ead8d1;
+    border-radius:22px; padding:clamp(25px,6vw,48px);
+    box-shadow:0 18px 55px rgba(111,75,67,.10);
+  }
+  .tiny { color:var(--rose); font-size:22px; margin:0 0 14px; }
+  h1 { font-size:clamp(26px,6vw,38px); font-weight:normal; margin:0 0 12px; }
+  .sub { font:14px/1.7 Arial,sans-serif; color:#927d77; margin:0 auto 26px; max-width:390px; }
+  input {
+    width:min(100%,310px); padding:14px 16px; border:1px solid #dfc7bf;
+    border-radius:12px; background:#fff; color:var(--ink); font-size:16px;
+    text-align:center; letter-spacing:.12em; outline:none;
+  }
+  input:focus { border-color:var(--rose); box-shadow:0 0 0 3px #f3e2de; }
+  button {
+    display:block; margin:15px auto 0; border:0; border-radius:999px;
+    padding:13px 27px; background:#b77d7b; color:white; font-size:14px;
+    letter-spacing:.04em; cursor:pointer; transition:transform .2s, background .2s;
+  }
+  button:hover { transform:translateY(-2px); background:#a96e6c; }
+  #error { min-height:20px; margin:12px 0 0; color:#a45f5b; font:13px Arial,sans-serif; }
+  #letter { display:none; text-align:left; animation:appear .8s ease both; }
+  #letter h2 { text-align:center; font-size:clamp(22px,5vw,30px); font-weight:normal; line-height:1.4; margin:0 0 28px; }
+  #letter p { font-size:16px; line-height:1.9; margin:0 0 18px; }
+  .signoff { text-align:center; color:var(--rose); margin-top:30px!important; }
+  .footer { margin-top:22px; color:#a58d86; font:12px Arial,sans-serif; }
+  @keyframes appear { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none!important; transition:none!important; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="intro">a little something, made just for you ♡</div>
+  <section class="card" id="gate">
+    <div class="tiny">♡</div>
+    <h1>hey, you.</h1>
+    <p class="sub">there's a little letter waiting for you.<br>enter the date that holds a special place in our story.</p>
+    <form id="unlockForm">
+      <input id="password" type="password" placeholder="dd-mm-yyyy" aria-label="password" autocomplete="off" required>
+      <button type="submit">open your letter ♡</button>
+    </form>
+    <div id="error" role="status"></div>
+  </section>
+
+  <section class="card" id="letter">
+    <div class="tiny" style="text-align:center">♡</div>
+    <h2>to the girl i wish could see herself through my eyes,</h2>
+    <p>i know life has not always been kind to you. i know there are battles you fight quietly, thoughts that get too loud, and feelings that sometimes become too heavy to carry. there may be days when you feel lost, or when you look at yourself and barely recognize the person looking back.</p>
+    <p>if i could, i would take away the pain and make those thoughts a little quieter. but i also know that love alone cannot fix everything, and i never want you to feel like you have to pretend to be okay around me.</p>
+    <p>you are allowed to feel lost. you are allowed to have bad days, to cry, to be quiet, and to take your time. your worth has never depended on how strong you are, what you achieve, or how well you hide the things that hurt.</p>
+    <p>please remember that you are so much more than your darkest thoughts, your mistakes, or the things you regret. there are still little beautiful things waiting for you: places you have not seen, sunsets you have not watched, memories we have not made together, and moments that may one day make you glad you stayed to experience them.</p>
+    <p>i do not need you to be happy or perfect every day. i just hope that, little by little, you can see that life can still hold beautiful things for you. i hope you learn to be gentle with yourself, find moments of peace, and someday look back at this difficult chapter knowing that you made it through.</p>
+    <p>you do not have to carry everything alone. please let the people who care about you be there for you, and reach out when things feel too difficult. you deserve support, patience, and care—not only when everything is fine, but especially when it is not.</p>
+    <p>i love you not only on the days when you feel okay, but also on the days when you feel broken. you never have to earn my affection by pretending to be alright.</p>
+    <p>so, my love, please keep giving yourself another chance. not just for me, but for yourself, for the life you still deserve to experience, and for the beautiful woman you are still becoming.</p>
+    <p>you are not a lost cause. you are a person going through a difficult chapter, and difficult chapters are not the end of the story.</p>
+    <p>i hope that one day you can see what i see: someone worthy of kindness, happiness, and a future. please do not stop giving yourself another chance. you deserve to be here, and you deserve help whenever life feels too heavy.</p>
+    <p class="signoff">i love you, always.<br>more than words could ever explain. ♡</p>
+  </section>
+  <div class="footer">made with love, just for you.</div>
+</main>
+<script>
+  const correctPassword = "15-09-2023";
+  const form = document.getElementById("unlockForm");
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    const entered = document.getElementById("password").value.trim();
+    if (entered === correctPassword) {
+      document.getElementById("gate").style.display = "none";
+      document.getElementById("letter").style.display = "block";
+      window.scrollTo({top:0, behavior:"smooth"});
+    } else {
+      document.getElementById("error").textContent = "not quite. try the date that means something to us ♡";
+    }
+  });
+</script>
+</body>
+</html>
